@@ -24,7 +24,6 @@ Riesgo conocido: Flame no trae pathfinding listo ni es el mejor con cientos de u
 - Pack: **Tiny Swords (Pixel Frog)**, versión gratuita. Verificar su contenido real al descargarlo.
 - Licencia: se permite uso personal y comercial y modificar. **No se permite redistribuir, revender ni reempaquetar, ni usar los assets para entrenar IA.**
   - No subir los assets a repositorios públicos (añadir la carpeta de assets a `.gitignore` si el repo es público).
-  - No pasar los sprites por herramientas de IA generativa.
 - El pack de enemigos es de pago; para los enemigos usar las unidades de otro color de facción del pack gratuito (rojo).
 - Assets que **no existen** en el pack y hay que crear o adaptar: forja, fundición, almacén, mineral de hierro (recolorear el oro), garrote para el peón.
 - Edición: Aseprite (los assets traen archivos `.aseprite`). Diferenciar niveles de equipo con tintes de color en código cuando se pueda, sin redibujar.
@@ -37,13 +36,12 @@ Riesgo conocido: Flame no trae pathfinding listo ni es el mejor con cientos de u
 - `assets/source_map.json`: ruta de trabajo → original. Lo genera `tools/organize_assets.py` (no pisa ediciones salvo con `--force`).
 - `assets/animations.json`: cómo cortar cada PNG en fotogramas (tira, cuadrícula, tamaño de fotograma, fps, nombres de filas). Lo usan el visor y lo usará el juego. Si un sprite se ve mal cortado en el visor, se arregla añadiendo una regla aquí.
 - Datos verificados: fotogramas de 192×192 en peón, guerrero, arquero y monje; 320×320 en el lancero; tiles de 64; cada tileset tiene 9×6 tiles.
-- Los goblins de `legacy/` **no se usan** hasta confirmar que la licencia de esa versión lo permite.
 
 ### Visor de sprites
 `npm run viewer` → http://localhost:4321. Anima todo `assets/images` a 10 fps y se actualiza solo al guardar un PNG o `animations.json`. Marca cada sprite como **editado** (difiere del original, con comparación lado a lado) o **nuevo** (sin original). Detalle: fotograma a fotograma, fps, zoom, filas.
 
 ### Cómo modifica Claude los assets
-Respetando la licencia, Claude **no mira ni genera** sprites con IA: no hace capturas del visor ni lee las imágenes. Solo aplica transformaciones deterministas con scripts (ImageMagick o Pillow): recolorear (oro → hierro), cambiar paletas, aplicar tintes por nivel de equipo, componer piezas existentes, recortar o reordenar fotogramas. El dibujo a mano (forja, fundición, garrote) se hace en Aseprite, y la revisión visual la hace la persona en el visor.
+Con scripts de ImageMagick o Pillow: recolorear (oro → hierro), cambiar paletas, aplicar tintes por nivel de equipo, componer piezas existentes, recortar o reordenar fotogramas. Puede revisar el resultado en el visor. El dibujo a mano (forja, fundición, garrote) se hace en Aseprite.
 
 ## MVP
 
@@ -98,4 +96,3 @@ Más títulos (rey, emperador), vasallos, conquista, varios asentamientos, carav
 ## Convenciones para Claude Code
 - Mantener la simulación en Dart puro y testeable; Flame solo dibuja y captura entrada.
 - Preguntar antes de decidir lo que aparece en "Decisiones pendientes".
-- Empezar siempre por el hito 0 antes de construir el resto.
