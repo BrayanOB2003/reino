@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "sprite-viewer", "runtimeExecutable": "node", "runtimeArgs": ["tools/sprite_viewer/server.mjs"], "port": 4321 }
+  ]
+}

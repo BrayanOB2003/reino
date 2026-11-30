@@ -1,0 +1,32 @@
+{
+  "_doc": [
+    "Cómo cortar cada PNG en fotogramas. Lo leen el visor y, más adelante, el juego.",
+    "Por defecto: si ancho es múltiplo del alto -> tira horizontal de fotogramas cuadrados (alto x alto). Si no -> imagen fija.",
+    "Las reglas se aplican en orden; las posteriores pisan a las anteriores. 'match' es relativo a assets/images: * = un nivel, ** = cualquier ruta.",
+    "type: static | strip | grid. frame: [ancho, alto]. rows: nombres de las filas de una hoja en cuadrícula. fps: por defecto defaultFps.",
+    "Los fotogramas vacíos al final de cada fila se recortan solos."
+  ],
+  "defaultFps": 10,
+  "rules": [
+    { "match": "ui/**", "type": "static" },
+    { "match": "legacy/ui/**", "type": "static" },
+    { "match": "buildings/**", "type": "static" },
+    { "match": "legacy/factions/*/buildings/**", "type": "static" },
+    { "match": "legacy/factions/goblins/buildings/wood_tower/*.png", "type": "strip", "frame": [256, 192] },
+    { "match": "terrain/tileset/**", "type": "static" },
+    { "match": "terrain/tileset/water_foam.png", "type": "strip", "frame": [192, 192] },
+    { "match": "legacy/terrain/ground/**", "type": "static" },
+    { "match": "legacy/terrain/bridge/**", "type": "static" },
+
+    { "match": "legacy/factions/knights/troops/pawn/**", "type": "grid", "frame": [192, 192] },
+    { "match": "legacy/factions/knights/troops/warrior/**", "type": "grid", "frame": [192, 192] },
+    { "match": "legacy/factions/knights/troops/archer/*/archer_*.png", "type": "grid", "frame": [192, 192] },
+    { "match": "legacy/factions/knights/troops/archer/archer_bow/*.png", "type": "grid", "frame": [192, 192] },
+    { "match": "legacy/factions/knights/troops/dead/*.png", "type": "grid", "frame": [128, 128] },
+    { "match": "legacy/factions/goblins/troops/torch/*/*.png", "type": "grid", "frame": [192, 192] },
+    { "match": "legacy/factions/goblins/troops/tnt/*/tnt_*.png", "type": "grid", "frame": [192, 192] },
+    { "match": "legacy/factions/goblins/troops/barrel/**", "type": "grid", "frame": [128, 128] },
+    { "match": "legacy/resources/trees/*.png", "type": "grid", "frame": [192, 192] },
+    { "match": "legacy/resources/sheep/happy_sheep_all.png", "type": "grid", "frame": [128, 128] }
+  ]
+}

@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+
+# Licencia de Tiny Swords: prohibido redistribuir los assets, así que no van en este repo público.
+# Se regeneran con `npm run assets:organize` a partir del pack descargado.
+# OJO: las ediciones y el arte nuevo dentro de estas carpetas NO quedan respaldados en GitHub.
+assets/_source/
+assets/images/
+assets/aseprite/

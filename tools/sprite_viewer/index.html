@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visor de sprites</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Sprites <span id="count"></span></h1>
+    <input id="search" type="search" placeholder="Buscar (p. ej. pawn run, red/warrior)…" autocomplete="off">
+    <label>Color
+      <select id="color">
+        <option value="">Todos</option>
+        <option>blue</option><option>red</option><option>black</option><option>yellow</option><option>purple</option>
+      </select>
+    </label>
+    <label>Estado
+      <select id="status">
+        <option value="">Todos</option>
+        <option value="edited">Editados</option>
+        <option value="new">Nuevos</option>
+        <option value="original">Originales</option>
+      </select>
+    </label>
+    <label><input id="animOnly" type="checkbox"> Solo animados</label>
+    <label>Zoom <input id="zoom" type="range" min="0.25" max="2" step="0.25" value="0.75"><output id="zoomOut"></output></label>
+    <label>Fondo
+      <select id="bg">
+        <option value="grass">Hierba</option>
+        <option value="checker">Cuadros</option>
+        <option value="dark">Oscuro</option>
+        <option value="water">Agua</option>
+      </select>
+    </label>
+    <span id="live" title="Recarga en vivo">● en vivo</span>
+  </header>
+  <div id="layout">
+    <nav id="tree"></nav>
+    <main id="grid"></main>
+  </div>
+
+  <dialog id="detail">
+    <div class="detail-head">
+      <h2 id="dTitle"></h2>
+      <button id="dClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="detail-controls">
+      <button id="dPlay">⏸ Pausa</button>
+      <button id="dPrev">◀ Fotograma</button>
+      <button id="dNext">Fotograma ▶</button>
+      <label>FPS <input id="dFps" type="number" min="1" max="60" value="10"></label>
+      <label>Zoom <input id="dZoom" type="range" min="1" max="6" step="1" value="2"></label>
+      <label id="dRowWrap">Fila <select id="dRow"></select></label>
+      <span id="dFrame"></span>
+    </div>
+    <div id="dCompare"></div>
+    <div id="dStrip"></div>
+    <pre id="dMeta"></pre>
+  </dialog>
+
+  <div id="toast"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

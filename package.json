@@ -1,0 +1,9 @@
+{
+  "name": "reino-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "viewer": "node tools/sprite_viewer/server.mjs",
+    "assets:organize": "python3 -I tools/organize_assets.py"
+  }
+}
