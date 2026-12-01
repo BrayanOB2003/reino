@@ -25,7 +25,8 @@ Riesgo conocido: Flame no trae pathfinding listo ni es el mejor con cientos de u
 ## Estructura del repositorio (monorepo)
 Workspace de Dart (`pubspec.yaml` en la raíz con `workspace:`):
 - `apps/game/`: la app Flutter + Flame. Solo dibuja y captura entrada. Sus imágenes salen de `apps/game/assets/images`, que es un **enlace simbólico** a `assets/images` de la raíz.
-- `packages/simulation/`: la simulación en Dart puro (sin Flutter ni Flame), con sus tests.
+- `packages/simulation/`: la simulación en Dart puro (sin Flutter ni Flame), con sus tests. Cada carpeta de `lib/src/` es un módulo (`core/`, `resources/`, `population/`, `jobs/`…), y sus tests van en la carpeta equivalente de `test/`.
+- `docs/plan.md`: módulos y fases del proyecto.
 - `assets/`: los sprites (ver "Assets").
 - `tools/`: visor de sprites y scripts de assets (Node y Python).
 
@@ -169,13 +170,18 @@ No se inventan números: se diseña hacia atrás desde objetivos de experiencia.
 5. Oleadas: leyes de Lanchester (fuerza ≈ número² · calidad) para que ascender sea necesario hacia la oleada prevista.
 6. Validar con simulaciones automáticas sin gráficos (bots) y luego jugando.
 
-## Hitos
-0. **Prueba técnica:** mapa de Tiled con 100 peones caminando con A\* en Flame. Medir fluidez en el móvil de pruebas. Decide si Flame sigue.
-1. **Recolección:** el peón va al árbol, tala y entrega en el castillo; contador en pantalla.
-2. **Construcción y oficios:** colocar casa, forja y cuartel; repartir peones entre oficios.
-3. **La cadena:** forja con herrero, porteadores, cuartel que saca guerreros. **Aquí entra el guardado de partida.**
-4. **Oleadas, combate y conquista:** enemigos desde los vecinos, defensa, derrota blanda, estandarte de ataque y ascenso a duque con las tres presiones.
-5. **Pulido:** historial del guerrero, retroalimentación visual, pantallas de aviso y de ascenso, elección de territorio inicial.
+## Fases y módulos
+El plan completo está en **[docs/plan.md](docs/plan.md)**: 15 módulos de simulación (S1–S15), 7 del juego (G1–G7), sus dependencias, y 7 fases con entregables, criterio de cierre y decisiones de cada una.
+
+| Fase | Resultado jugable | Decisión clave |
+|---|---|---|
+| 0 *(en curso)* | 100 peones con A\* fluidos en el móvil | Pathfinding; ¿sigue Flame? |
+| 1 | Recoger y entregar madera, oro y carne | — |
+| 2 | Crecer la población repartiendo oficios y construyendo | Riverpod o Bloc |
+| 3 | Guerreros que salen de la cadena, con atascos visibles y guardado | Objetivos de equilibrio |
+| 4 | Defender oleadas con lo producido | Derrota blanda o game over |
+| 5 | Conquistar un vecino y ser duque | — |
+| 6 | MVP completo y validado | Nombre del proyecto |
 
 ## Riesgos
 - **Curva de dificultad** con oleadas infinitas: empezar con una fórmula simple de crecimiento y ajustarla con simulaciones y jugando.
@@ -195,4 +201,6 @@ No se inventan números: se diseña hacia atrás desde objetivos de experiencia.
 ## Convenciones para Claude Code
 - Mantener la simulación en Dart puro y testeable; Flame solo dibuja y captura entrada.
 - Preguntar antes de decidir lo que aparece en "Decisiones pendientes".
+- Trabajar fase a fase según `docs/plan.md`; una fase se cierra cuando cumple su criterio de cierre.
+- Respetar los límites entre módulos: la simulación nunca importa nada del juego, y el juego cambia la simulación solo mediante órdenes (`Command`), no tocando su estado directamente.
 - Ajustes de sprites: modificar **solo una colección de prueba (azul)**. Las demás variantes de color se generan únicamente cuando la persona apruebe el resultado.
