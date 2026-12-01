@@ -1,0 +1,34 @@
+name: game
+description: "Juego de reino con cadenas de producción (Flutter + Flame)."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.7
+
+resolution: workspace
+
+dependencies:
+  flame: ^1.38.2
+  flame_tiled: ^3.1.2
+  flutter:
+    sdk: flutter
+  simulation:
+    path: ../../packages/simulation
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # assets/images es un enlace simbólico a assets/images de la raíz (sprites del pack, fuera de git).
+  # Flutter no incluye subcarpetas solas: cada carpeta usada se lista aquí.
+  assets:
+    - assets/data/
+    - assets/images/units/blue/pawn/
+    - assets/images/buildings/blue/
+    - assets/images/resources/wood/
+    - assets/images/terrain/tileset/

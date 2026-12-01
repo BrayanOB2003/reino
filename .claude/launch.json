@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "sprite-viewer", "runtimeExecutable": "node", "runtimeArgs": ["tools/sprite_viewer/server.mjs"], "port": 4321 }
+    { "name": "sprite-viewer", "runtimeExecutable": "node", "runtimeArgs": ["tools/sprite_viewer/server.mjs"], "port": 4321 },
+    { "name": "game-web", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4400", "--directory", "apps/game/build/web"], "port": 4400 }
   ]
 }

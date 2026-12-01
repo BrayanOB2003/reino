@@ -204,13 +204,34 @@ function renderTree() {
   const all = document.createElement("button");
   all.textContent = "Todo ";
   all.innerHTML += `<small>${root.count}</small>`;
-  if (!state.prefix) all.classList.add("active");
   all.onclick = () => {
     state.prefix = "";
+    $("#status").value = "";
     renderTree();
     renderGrid();
   };
-  $("#tree").replaceChildren(all, build(root, "images/", 0));
+  if (!state.prefix && !$("#status").value) all.classList.add("active");
+  else all.classList.remove("active");
+
+  // Categorías de nuestro trabajo: arte nuevo (sin original) y sprites editados.
+  const ours = document.createElement("div");
+  ours.className = "ours";
+  for (const [status, label] of [["new", "★ Nuevos"], ["edited", "✎ Editados"]]) {
+    const n = state.files.filter((f) => f.status === status).length;
+    const btn = document.createElement("button");
+    btn.className = `cat-${status}`;
+    btn.textContent = `${label} `;
+    btn.innerHTML += `<small>${n}</small>`;
+    if ($("#status").value === status && !state.prefix) btn.classList.add("active");
+    btn.onclick = () => {
+      state.prefix = "";
+      $("#status").value = $("#status").value === status ? "" : status;
+      renderTree();
+      renderGrid();
+    };
+    ours.append(btn);
+  }
+  $("#tree").replaceChildren(ours, all, build(root, "images/", 0));
 }
 
 // ---------- Rejilla de tarjetas ----------
@@ -287,7 +308,12 @@ function redrawAll() {
 async function openDetail(file, keepRow = false) {
   const a = await analyze(file.path);
   let original = null;
+  let originalLabel = "Original del pack";
   if (file.status === "edited" && file.source) original = await analyze(file.source, file.path).catch(() => null);
+  else if (file.base) {
+    original = await analyze(file.base).catch(() => null);
+    originalLabel = `Basado en: ${file.base.split("/").at(-1)}`;
+  }
   const prev = state.detail;
   state.detail = {
     file, a, original,
@@ -304,8 +330,8 @@ async function openDetail(file, keepRow = false) {
   $("#dRow").value = state.detail.row;
   $("#dRowWrap").hidden = a.rows.length < 2;
 
-  const panes = [{ label: original ? "Editado" : STATUS_LABEL[file.status] || "Original", a }];
-  if (original) panes.push({ label: "Original del pack", a: original });
+  const panes = [{ label: file.status === "edited" ? "Editado" : STATUS_LABEL[file.status] || "Original", a }];
+  if (original) panes.push({ label: originalLabel, a: original });
   $("#dCompare").replaceChildren(
     ...panes.map((p) => {
       const fig = document.createElement("figure");
@@ -323,6 +349,7 @@ async function openDetail(file, keepRow = false) {
     {
       archivo: `assets/${file.path}`,
       original: file.source ? `assets/${file.source}` : null,
+      basadoEn: file.base ? `assets/${file.base}` : null,
       estado: file.status,
       tamano: [a.w, a.h],
       regla: a.spec,
@@ -408,7 +435,11 @@ document.addEventListener("keydown", (e) => {
 
 // ---------- Controles generales ----------
 
-for (const id of ["#search", "#color", "#status", "#animOnly"]) $(id).addEventListener("input", renderGrid);
+for (const id of ["#search", "#color", "#animOnly"]) $(id).addEventListener("input", renderGrid);
+$("#status").addEventListener("input", () => {
+  renderTree();
+  renderGrid();
+});
 $("#zoom").oninput = (e) => {
   state.zoom = Number(e.target.value);
   $("#zoomOut").textContent = `${state.zoom}×`;

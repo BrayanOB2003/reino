@@ -104,3 +104,17 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); }
   pointer-events: none;
 }
 #toast.show { opacity: 1; }
+
+.ours { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+#tree .ours button { font-weight: 600; }
+#tree .cat-new { color: var(--new); }
+#tree .cat-edited { color: var(--edited); }
+#tree .ours button.active { color: #fff; }
+#tree .cat-new.active { background: var(--new); }
+#tree .cat-edited.active { background: var(--edited); }
+
+@media (max-width: 760px) {
+  header { position: static; }
+  #layout { grid-template-columns: 1fr; }
+  #tree { position: static; max-height: 180px; border-right: 0; border-bottom: 1px solid var(--line); }
+}

@@ -7,3 +7,7 @@ node_modules/
 assets/_source/
 assets/images/
 assets/aseprite/
+
+# Dart / Flutter
+.dart_tool/
+build/

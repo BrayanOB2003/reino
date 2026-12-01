@@ -1,0 +1,7 @@
+{
+  "ticksPerSecond": 10,
+  "pawnSpeed": 1.5,
+  "carryCapacity": 3,
+  "chopSecondsPerUnit": 1.5,
+  "woodPerTree": 12
+}

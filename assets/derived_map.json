@@ -1,0 +1,5 @@
+{
+  "images/units/blue/pawn/attack_club.png": "images/units/blue/pawn/interact_axe.png",
+  "images/units/blue/pawn/idle_club.png": "images/units/blue/pawn/idle_axe.png",
+  "images/units/blue/pawn/run_club.png": "images/units/blue/pawn/run_axe.png"
+}

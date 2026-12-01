@@ -1,0 +1,11 @@
+# Workspace de Dart: une la app del juego y la simulación.
+# `flutter pub get` en la raíz instala las dependencias de todo.
+name: reino_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.13.7
+
+workspace:
+  - apps/game
+  - packages/simulation

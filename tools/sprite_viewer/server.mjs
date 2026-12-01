@@ -58,6 +58,8 @@ function readJson(file, fallback) {
 
 function list() {
   const sourceMap = readJson(path.join(ASSETS, "source_map.json"), {});
+  // arte nuevo generado a partir de otro sprite (lo escriben los scripts de tools/edits)
+  const derivedMap = readJson(path.join(ASSETS, "derived_map.json"), {});
   const files = walk(IMAGES)
     .map((full) => {
       const rel = path.relative(ASSETS, full).split(path.sep).join("/");
@@ -67,7 +69,8 @@ function list() {
       if (sourceFull && fs.existsSync(sourceFull)) {
         status = hashOf(full) === hashOf(sourceFull) ? "original" : "edited";
       }
-      return { path: rel, source, status, mtime: fs.statSync(full).mtimeMs };
+      const base = derivedMap[rel] && fs.existsSync(path.join(ASSETS, derivedMap[rel])) ? derivedMap[rel] : null;
+      return { path: rel, source, base, status, mtime: fs.statSync(full).mtimeMs };
     })
     .sort((a, b) => a.path.localeCompare(b.path));
   const animations = readJson(path.join(ASSETS, "animations.json"), { rules: [] });
