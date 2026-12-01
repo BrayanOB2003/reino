@@ -41,6 +41,12 @@ class Pawn {
   List<TilePos> path = const [];
   int pathIndex = 0;
 
+  /// Versión del mapa con la que se calculó el camino (si cambia, se recalcula).
+  int pathVersion = 0;
+
+  /// Obra en la que construye (o hacia la que va), si no tiene oficio.
+  int? buildingId;
+
   /// Segundos acumulados en el trabajo actual.
   double workTimer = 0;
 

@@ -18,7 +18,8 @@ Future<void> main() async {
   final game = ReinoGame(balance: balance, mapFile: 'test_island.tmx', jobs: const {Job.wanderer: pawnCount});
   runApp(ReinoApp(
     game: game,
-    extraOverlays: {'stats': (context, game) => BenchmarkStats(game: game)},
+    showManagement: false,
+    extraOverlay: SafeArea(child: Align(alignment: Alignment.topRight, child: BenchmarkStats(game: game))),
   ));
 }
 
@@ -75,16 +76,11 @@ class _BenchmarkStatsState extends State<BenchmarkStats> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Align(
-        alignment: Alignment.topRight,
-        child: Container(
-          margin: const EdgeInsets.all(12),
-          padding: const EdgeInsets.all(10),
-          color: const Color(0xCC000000),
-          child: Text(_text, style: const TextStyle(color: Colors.white, fontSize: 14, fontFamily: 'monospace')),
-        ),
-      ),
+    return Container(
+      margin: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(10),
+      color: const Color(0xCC000000),
+      child: Text(_text, style: const TextStyle(color: Colors.white, fontSize: 14, fontFamily: 'monospace')),
     );
   }
 }

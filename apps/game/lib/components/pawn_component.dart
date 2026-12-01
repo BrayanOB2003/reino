@@ -1,6 +1,7 @@
 import 'package:flame/components.dart';
 import 'package:simulation/simulation.dart';
 
+import '../animation/animation_catalog.dart';
 import '../reino_game.dart';
 
 /// Peón. Solo dibuja: lee el [Pawn] de la simulación y elige animación (según oficio,
@@ -12,10 +13,30 @@ class PawnComponent extends SpriteAnimationGroupComponent<String> with HasGameRe
 
   final Pawn pawn;
 
-  static const _tools = {Job.woodcutter: 'axe', Job.miner: 'pickaxe', Job.shepherd: 'knife'};
+  /// Herramienta de cada oficio. Los peones sin oficio construyen con el martillo.
+  static const _tools = {
+    Job.woodcutter: 'axe',
+    Job.miner: 'pickaxe',
+    Job.shepherd: 'knife',
+    Job.none: 'hammer',
+  };
   static const _cargo = {Resource.wood: 'wood', Resource.gold: 'gold', Resource.meat: 'meat'};
 
-  /// Nombre del sprite (sin extensión) para el estado actual.
+  /// Todas las animaciones del peón (se cargan una vez y se comparten entre peones).
+  static const sheets = [
+    'idle', 'run', //
+    'idle_axe', 'run_axe', 'interact_axe',
+    'idle_pickaxe', 'run_pickaxe', 'interact_pickaxe',
+    'idle_knife', 'run_knife', 'interact_knife',
+    'idle_hammer', 'run_hammer', 'interact_hammer',
+    'run_wood', 'run_gold', 'run_meat',
+  ];
+
+  static Future<Map<String, SpriteAnimation>> loadAll(AnimationCatalog catalog) async => {
+        for (final name in sheets) name: await catalog.animation('units/blue/pawn/$name.png'),
+      };
+
+  /// Nombre de la animación para el estado actual.
   String get _sheet {
     final tool = _tools[pawn.job];
     switch (pawn.state) {
@@ -26,21 +47,15 @@ class PawnComponent extends SpriteAnimationGroupComponent<String> with HasGameRe
       case PawnState.walkingToWork:
         return tool == null ? 'run' : 'run_$tool';
       case PawnState.idle:
+        // Un constructor sin obra espera con las manos vacías.
+        if (pawn.job == Job.none) return 'idle';
         return tool == null ? 'idle' : 'idle_$tool';
     }
   }
 
   @override
   Future<void> onLoad() async {
-    final tool = _tools[pawn.job];
-    final names = <String>{
-      'idle', 'run',
-      if (tool != null) ...['idle_$tool', 'run_$tool', 'interact_$tool'],
-      if (pawn.job.gathers != null) 'run_${_cargo[pawn.job.gathers]}',
-    };
-    animations = {
-      for (final name in names) name: await game.catalog.animation('units/blue/pawn/$name.png'),
-    };
+    animations = game.pawnAnimations;
     _sync();
   }
 

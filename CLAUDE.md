@@ -15,7 +15,7 @@ Pilares de diseño:
 - **Simulación separada del dibujo**: la economía (recursos, producción, transporte, población, ascensos) vive en Dart puro, sin depender de Flame. Facilita pruebas, guardado y, si hace falta, moverla a un isolate.
 - Simulación por **ticks fijos** (10 por segundo), determinista.
 - Todos los números de equilibrio en un **`balance.json`**, nunca fijos en el código.
-- Estado de la economía conectado a la UI con **Riverpod o Bloc** (pendiente).
+- Estado de la economía conectado a la UI con **Riverpod** (`flutter_riverpod`, decidido en la fase 2): el juego publica un `RealmSummary` inmutable en `summaryProvider` y la interfaz manda órdenes (`Command`) a la simulación con `Realm.issue`.
 - **Pathfinding A\* propio** (`packages/simulation/lib/src/pathfinding/`): 8 direcciones sin cortar esquinas, heurística octil, memoria reutilizada entre búsquedas y suavizado por línea de visión. Se eligió frente a pub.dev porque los paquetes revisados (`astar_dart`, `a_star`, `gridfind`) tenían muy poco uso (≤ 4 likes) y `astar_dart` solo está marcado para Flutter, no para Dart puro.
 - UI de gestión con widgets de Flutter sobre el juego.
 - Animaciones a 10 fps (100 ms por fotograma), según el pack de assets.
@@ -38,15 +38,14 @@ Comandos (desde la raíz):
 - Rendimiento de la simulación sin gráficos: `cd packages/simulation && dart run tool/benchmark.dart 100 120`.
 - Al usar sprites de carpetas nuevas hay que añadir cada carpeta a `flutter: assets:` en `apps/game/pubspec.yaml` (Flutter no incluye subcarpetas solas).
 
-Estado actual del código (fases 0 y 1):
+Estado actual del código (fases 0, 1 y 2):
 - Mapa de prueba de Tiled `apps/game/assets/tiles/test_island.tmx`, generado con `python3 -I tools/maps/generate_test_map.py` y editable en Tiled (`assets/tiles/terrain` enlaza al tileset). Convenciones: capa `ground` (hierba transitable, vacío = agua), capa de objetos `entities` (`name` = castle/tree/gold/sheep/rock) y rectángulo `pasture` en la capa `zones`.
-- Simulación: mapa y celdas, A\*, leñadores, mineros y pastores (van a un lado del nodo, trabajan, cargan y entregan en la puerta del castillo), árboles que rebrotan, oro finito, ovejas que pastan y se reproducen, azar con semilla igual en todas las plataformas.
-- Juego: mapa de Tiled, castillo, rocas, nodos y peones animados con el catálogo de `animations.json`, barra de recursos con iconos. El reparto de oficios es fijo en `lib/main.dart` hasta la fase 2.
-- Prueba de rendimiento: `lib/main_benchmark.dart` (peones caminando con A\* a destinos al azar, con FPS y coste del A\* en pantalla) y `packages/simulation/tool/benchmark.dart` (lo mismo sin gráficos).
+- Simulación: mapa y celdas, A\*, recolección (leñador, minero, pastor), naturaleza (árboles que rebrotan, oro finito, ovejas que pastan y se reproducen), población (nacen peones con carne si hay hueco), reparto de oficios con objetivos por oficio, construcción de casas por los peones sin oficio, órdenes del jugador (`SetJobTarget`, `PlaceBuilding`) y recálculo de caminos cuando cambia el mapa.
+- Juego: partida nueva según `balance.json` (3 peones, 20 madera, 6 carne). Barra de recursos y población, panel de oficios con +/−, menú de construcción con vista previa que sigue el centro de la pantalla, obras con barra de progreso, cámara con arrastrar, pellizcar y rueda del ratón.
+- Prueba de rendimiento: `lib/main_benchmark.dart` y `packages/simulation/tool/benchmark.dart`.
 - En web (solo depuración), `?focus=x,y&tiles=n` en la URL acerca la cámara a la celda (x, y).
-- Para probar la build web: `node tools/serve_web.mjs apps/game/build/web 4402` (sin caché; con el servidor de Python el navegador usaba versiones viejas de los assets).
-- `npm run viewer`: visor de sprites en http://localhost:4321.
-- `npm run assets:organize`: regenera `assets/` desde el pack en Descargas.
+- Para probar la build web: `node tools/serve_web.mjs apps/game/build/web 4402` (sin caché).
+- `apps/game/test/game_screen_test.dart` carga el juego real y usa la interfaz (pulsar +, colocar una casa, esperar a que se construya).
 
 ## Assets
 - Pack: **Tiny Swords (Pixel Frog)**, versión gratuita (y la versión antigua "Update 010").
@@ -185,7 +184,7 @@ El plan completo está en **[docs/plan.md](docs/plan.md)**: 15 módulos de simul
 |---|---|---|
 | 0 *(falta medir en el móvil)* | 100 peones con A\* fluidos en el móvil | ~~Pathfinding~~ (A\* propio); ¿sigue Flame? |
 | 1 *(hecha)* | Recoger y entregar madera, oro y carne | — |
-| 2 | Crecer la población repartiendo oficios y construyendo | Riverpod o Bloc |
+| 2 *(hecha)* | Crecer la población repartiendo oficios y construyendo | ~~Riverpod o Bloc~~ → Riverpod |
 | 3 | Guerreros que salen de la cadena, con atascos visibles y guardado | Objetivos de equilibrio |
 | 4 | Defender oleadas con lo producido | Derrota blanda o game over |
 | 5 | Conquistar un vecino y ser duque | — |
@@ -200,7 +199,6 @@ El plan completo está en **[docs/plan.md](docs/plan.md)**: 15 módulos de simul
 
 ## Decisiones pendientes
 - Derrota blanda vs game over con último guardado (se asume blanda hasta confirmar).
-- Riverpod vs Bloc.
 - Nombre del proyecto (también el identificador de la app, ahora provisional).
 - Objetivos de experiencia para el equilibrio (duración hasta duque, ritmos objetivo).
 - Borrar o conservar los archivos del experimento del garrote.

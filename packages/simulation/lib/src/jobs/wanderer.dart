@@ -10,7 +10,7 @@ void updateWanderer(Realm realm, Pawn pawn) {
       final target = cells[realm.rng.nextInt(cells.length)];
       final path = realm.pathTo(pawn.pos, target.center);
       if (path == null) return;
-      setPath(pawn, path);
+      setPath(realm, pawn, path);
       pawn.state = PawnState.walkingToWork;
     case PawnState.walkingToWork:
       if (followPath(pawn, realm.balance.pawnSpeed * realm.balance.secondsPerTick)) {

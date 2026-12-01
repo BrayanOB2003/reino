@@ -2,7 +2,7 @@ import '../resources/resource.dart';
 
 /// Oficios de los peones.
 enum Job {
-  /// Sin oficio: se queda quieto (más adelante, construye).
+  /// Sin oficio asignado: construye las obras pendientes (o espera).
   none(null),
   woodcutter(Resource.wood),
   miner(Resource.gold),
@@ -15,4 +15,7 @@ enum Job {
 
   /// Recurso que recolecta, si es un oficio de recolección.
   final Resource? gathers;
+
+  /// Oficios que el jugador reparte con +/−.
+  static const assignable = [woodcutter, miner, shepherd];
 }

@@ -1,25 +1,19 @@
 import 'dart:convert';
 
-import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:simulation/simulation.dart';
 
 import 'reino_game.dart';
-import 'ui/resource_bar.dart';
+import 'state/providers.dart';
+import 'ui/game_screen.dart';
 
-/// Fase 1: recolección de madera, oro y carne en el mapa de prueba.
-/// El reparto de oficios es fijo hasta la fase 2 (panel de oficios con +/−).
+/// Partida nueva en el mapa de prueba: el jugador reparte oficios y construye casas (fase 2).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final balance = await loadBalance();
-  runApp(ReinoApp(
-    game: ReinoGame(
-      balance: balance,
-      mapFile: 'test_island.tmx',
-      jobs: const {Job.woodcutter: 4, Job.miner: 2, Job.shepherd: 2},
-    ),
-  ));
+  runApp(ReinoApp(game: ReinoGame(balance: balance, mapFile: 'test_island.tmx')));
 }
 
 Future<Balance> loadBalance() async {
@@ -28,21 +22,20 @@ Future<Balance> loadBalance() async {
 }
 
 class ReinoApp extends StatelessWidget {
-  const ReinoApp({super.key, required this.game, this.extraOverlays = const {}});
+  const ReinoApp({super.key, required this.game, this.showManagement = true, this.extraOverlay});
 
   final ReinoGame game;
-  final Map<String, Widget Function(BuildContext, ReinoGame)> extraOverlays;
+  final bool showManagement;
+  final Widget? extraOverlay;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: GameWidget(
-          game: game,
-          overlayBuilderMap: {'hud': (context, ReinoGame game) => ResourceBar(game: game), ...extraOverlays},
-          initialActiveOverlays: ['hud', ...extraOverlays.keys],
-        ),
+    return ProviderScope(
+      overrides: [gameProvider.overrideWithValue(game)],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF6B4A2B), useMaterial3: true),
+        home: GameScreen(showManagement: showManagement, extraOverlay: extraOverlay),
       ),
     );
   }

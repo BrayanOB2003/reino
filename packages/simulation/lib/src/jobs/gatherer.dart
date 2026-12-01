@@ -18,7 +18,7 @@ void updateGatherer(Realm realm, Pawn pawn) {
   switch (pawn.state) {
     case PawnState.idle:
       if (pawn.carrying > 0) {
-        _goDeliver(realm, pawn);
+        goDeliver(realm, pawn);
         return;
       }
       _claimNode(realm, pawn);
@@ -26,7 +26,7 @@ void updateGatherer(Realm realm, Pawn pawn) {
     case PawnState.walkingToWork:
       final node = realm.nodes[pawn.nodeId!];
       if (!node.available) {
-        _leaveNode(realm, pawn);
+        leaveNode(realm, pawn);
         pawn.state = PawnState.idle;
         return;
       }
@@ -49,21 +49,16 @@ void updateGatherer(Realm realm, Pawn pawn) {
         realm.onNodeWorked(node);
       }
       if (pawn.carrying >= balance.carryCapacity || !node.available) {
-        _leaveNode(realm, pawn);
+        leaveNode(realm, pawn);
         if (pawn.carrying > 0) {
-          _goDeliver(realm, pawn);
+          goDeliver(realm, pawn);
         } else {
           pawn.state = PawnState.idle;
         }
       }
 
     case PawnState.carrying:
-      if (followPath(pawn, balance.pawnSpeed * dt)) {
-        realm.deliver(pawn.cargo!, pawn.carrying);
-        pawn.carrying = 0;
-        pawn.cargo = null;
-        pawn.state = PawnState.idle;
-      }
+      updateCarrying(realm, pawn);
   }
 }
 
@@ -87,26 +82,17 @@ void _claimNode(Realm realm, Pawn pawn) {
         ..nodeId = node.id
         ..slot = slot
         ..state = PawnState.walkingToWork;
-      setPath(pawn, path);
+      setPath(realm, pawn, path);
       return;
     }
   }
 }
 
-void _leaveNode(Realm realm, Pawn pawn) {
+/// Suelta el nodo en el que trabajaba (o hacia el que iba) el peón.
+void leaveNode(Realm realm, Pawn pawn) {
   final id = pawn.nodeId;
   if (id != null) realm.nodes[id].release(pawn.id);
   pawn
     ..nodeId = null
     ..slot = null;
-}
-
-void _goDeliver(Realm realm, Pawn pawn) {
-  final path = realm.pathTo(pawn.pos, realm.door.center);
-  if (path == null) {
-    pawn.state = PawnState.idle; // atrapado: lo intentará en el siguiente paso
-    return;
-  }
-  setPath(pawn, path);
-  pawn.state = PawnState.carrying;
 }

@@ -19,5 +19,25 @@
   "treeRegrowSeconds": 120,
   "sheepBreedSeconds": 30,
   "sheepMax": 12,
-  "sheepSpeed": 0.4
+  "sheepSpeed": 0.4,
+  "startingPawns": 3,
+  "startingStock": {
+    "wood": 20,
+    "gold": 0,
+    "meat": 6
+  },
+  "castlePopulation": 5,
+  "pawnSpawnSeconds": 15,
+  "pawnMeatCost": 2,
+  "buildings": {
+    "house": {
+      "cost": {
+        "wood": 10
+      },
+      "buildSeconds": 20,
+      "width": 2,
+      "height": 2,
+      "population": 4
+    }
+  }
 }

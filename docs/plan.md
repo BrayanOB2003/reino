@@ -34,7 +34,7 @@ Solo dibuja el estado de la simulación y captura la entrada del jugador.
 
 | Id | Módulo | Carpeta | Responsabilidad |
 |---|---|---|---|
-| G1 | **Bucle y puente** | `lib/` (raíz) | `ReinoGame`: avanza la simulación con pasos fijos y expone su estado a la interfaz. *Decisión pendiente: Riverpod o Bloc (fase 2)* |
+| G1 | **Bucle y puente** | `lib/` (raíz) | `ReinoGame`: avanza la simulación con pasos fijos y expone su estado a la interfaz. Conectado a la interfaz con Riverpod (decidido en la fase 2) |
 | G2 | **Mapa** | `lib/map/` | Dibujar el mapa de Tiled (`flame_tiled`), territorios y fronteras |
 | G3 | **Unidades y edificios** | `lib/components/` | Sprites animados, volteo izquierda/derecha, orden de dibujo por altura, iconos de estado sobre edificios |
 | G4 | **Catálogo de animaciones** | `lib/animation/` | Leer `animations.json` y crear las animaciones de Flame, para no repetir tamaños ni número de fotogramas en el código |
@@ -109,17 +109,18 @@ Cada fase lista: objetivo, módulos que toca, entregables, **criterio de cierre*
   - ✅ Barra de recursos con iconos.
 - **Criterio de cierre:** el tiempo de entrega medido en la simulación coincide con la fórmula de ritmos (test); los tres recursos se ven funcionar en pantalla.
 
-### Fase 2: Población, oficios y construcción
+### Fase 2: Población, oficios y construcción *(hecha)*
 - **Objetivo:** el jugador gestiona: reparte peones y construye.
 - **Módulos:** S5, S6 (constructor), S9, G5, G6 (panel de oficios, menú de construcción).
 - **Entregables:**
-  - Peones que nacen en el castillo con carne y hueco de población.
-  - Casas que suben el límite.
-  - Panel de oficios con +/−.
-  - Colocar edificios en el mapa; los desocupados los construyen.
-  - Órdenes (`Command`) del juego a la simulación.
+  - ✅ Peones que nacen en el castillo con carne y hueco de población (uno gratis si no queda ninguno).
+  - ✅ Casas que suben el límite (solo casas en esta fase; forja y cuartel llegan en la fase 3 con su producción).
+  - ✅ Panel de oficios con +/− (el jugador fija cuántos quiere en cada oficio; el resto construye).
+  - ✅ Colocar casas con vista previa; los peones sin oficio las construyen (varios a la vez van más rápido).
+  - ✅ Órdenes (`Command`) del juego a la simulación; se aplican en el siguiente tick.
+  - ✅ Cámara: arrastrar, pellizcar y rueda del ratón.
 - **Criterio de cierre:** se puede jugar 10 minutos creciendo de 3 a ~15 peones solo con decisiones de oficios y casas.
-- **Decisiones:** **Riverpod o Bloc** (aquí la interfaz empieza a crecer).
+- **Decisiones:** ~~Riverpod o Bloc~~ → **Riverpod**.
 
 ### Fase 3: La cadena de producción
 - **Objetivo:** el corazón del juego: oro y madera → forja → equipo → cuartel → guerrero, con transporte.
@@ -166,9 +167,9 @@ Cada fase lista: objetivo, módulos que toca, entregables, **criterio de cierre*
 
 | Fase | Resultado jugable | Decisión clave |
 |---|---|---|
-| 0 | 100 peones con A\* fluidos en el móvil | Pathfinding; ¿sigue Flame? |
-| 1 | Recoger y entregar madera, oro y carne | — |
-| 2 | Crecer la población repartiendo oficios y construyendo | Riverpod o Bloc |
+| 0 *(falta medir en el móvil)* | 100 peones con A\* fluidos en el móvil | ~~Pathfinding~~ → A\* propio; ¿sigue Flame? |
+| 1 *(hecha)* | Recoger y entregar madera, oro y carne | — |
+| 2 *(hecha)* | Crecer la población repartiendo oficios y construyendo | ~~Riverpod o Bloc~~ → Riverpod |
 | 3 | Guerreros que salen de la cadena, con atascos visibles y guardado | Objetivos de equilibrio |
 | 4 | Defender oleadas con lo producido | Derrota blanda o game over |
 | 5 | Conquistar un vecino y ser duque | — |

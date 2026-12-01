@@ -51,7 +51,15 @@ class ResourceNodeComponent extends SpriteAnimationGroupComponent<String> with H
       };
 
   void _sync() {
-    current = _state;
+    final state = _state;
+    if (state == 'meat' && current != 'meat') {
+      // La carne es un icono de 64×64 y se dibujaba en la caja de 128 de la oveja (el doble).
+      // Al 75 % queda algo más pequeña que la oveja; apoyada en el suelo (el dibujo termina
+      // al ~80 % de la altura).
+      size = Vector2.all(48);
+      anchor = const Anchor(0.5, 0.8);
+    }
+    current = state;
     position = toPixels(_feet);
     priority = depthOf(_feet.y);
     if (node.kind == NodeKind.sheep && node.facingLeft != isFlippedHorizontally) flipHorizontally();
