@@ -87,24 +87,26 @@ Reglas:
 
 Cada fase lista: objetivo, módulos que toca, entregables, **criterio de cierre** y decisiones que hay que tomar antes o durante.
 
-### Fase 0: Prueba técnica *(en curso)*
+### Fase 0: Prueba técnica *(código hecho; falta medir en el móvil)*
 - **Objetivo:** saber si Flutter + Flame aguantan el juego en el móvil antes de construir nada más.
 - **Módulos:** S1, S2, S3, G1, G2, G3, D1.
 - **Entregables:**
-  - Escena base con leñadores (hecha).
-  - Mapa pequeño de Tiled cargado con `flame_tiled`, con obstáculos.
-  - A\* sobre la cuadrícula; 100 peones caminando entre puntos al azar.
-  - Contador de FPS en pantalla.
+  - ✅ Mapa de Tiled con obstáculos, cargado con `flame_tiled` (y leído por la simulación).
+  - ✅ A\* propio sobre la cuadrícula, con tests.
+  - ✅ `lib/main_benchmark.dart`: N peones caminando a destinos al azar, con FPS y coste del A\*.
+  - ✅ Simulación sin gráficos: 100 peones ≈ 18 µs por tick, 300 peones ≈ 47 µs (presupuesto por fotograma: 16 667 µs).
+  - ⏳ Medir FPS en el móvil de pruebas en modo release.
 - **Criterio de cierre:** 100 peones con A\* a **60 FPS estables** (mínimo 45) en el móvil de pruebas, en modo release.
-- **Decisiones:** paquete de pathfinding o A\* propio; si Flame sigue (si no, replantear con Godot o libGDX).
+- **Decisiones:** ~~paquete de pathfinding o A\* propio~~ → **A\* propio**; si Flame sigue (si no, replantear con Godot o libGDX).
 
-### Fase 1: Recolección
+### Fase 1: Recolección *(hecha)*
 - **Objetivo:** el ciclo básico de recoger y entregar, con los tres recursos.
 - **Módulos:** S4, S6 (leñador, minero, pastor), G3, G4, G6 (barra de recursos).
 - **Entregables:**
-  - Árboles que se agotan y vuelven a crecer; oro finito; ovejas que se reproducen.
-  - Catálogo de animaciones leído de `animations.json`.
-  - Barra de recursos.
+  - ✅ Árboles que se agotan y vuelven a crecer; oro finito; ovejas que pastan y se reproducen.
+  - ✅ Leñador, minero y pastor; como mucho dos peones por nodo (uno a cada lado).
+  - ✅ Catálogo de animaciones leído de `animations.json`.
+  - ✅ Barra de recursos con iconos.
 - **Criterio de cierre:** el tiempo de entrega medido en la simulación coincide con la fórmula de ritmos (test); los tres recursos se ven funcionar en pantalla.
 
 ### Fase 2: Población, oficios y construcción

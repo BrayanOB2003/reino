@@ -28,7 +28,11 @@ flutter:
   # Flutter no incluye subcarpetas solas: cada carpeta usada se lista aquí.
   assets:
     - assets/data/
+    - assets/tiles/
     - assets/images/units/blue/pawn/
     - assets/images/buildings/blue/
     - assets/images/resources/wood/
+    - assets/images/resources/gold/
+    - assets/images/resources/meat/
     - assets/images/terrain/tileset/
+    - assets/images/terrain/decorations/rocks/

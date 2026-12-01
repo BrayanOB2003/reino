@@ -5,8 +5,14 @@
 library;
 
 export 'src/core/balance.dart';
+export 'src/core/cell.dart';
 export 'src/core/realm.dart';
+export 'src/core/rng.dart';
 export 'src/core/tile_pos.dart';
+export 'src/jobs/job.dart';
+export 'src/map/game_map.dart';
+export 'src/map/tile_grid.dart';
+export 'src/pathfinding/astar.dart';
 export 'src/population/pawn.dart';
 export 'src/resources/resource.dart';
-export 'src/resources/tree.dart';
+export 'src/resources/resource_node.dart';

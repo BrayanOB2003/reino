@@ -15,6 +15,9 @@
     { "match": "legacy/factions/goblins/buildings/wood_tower/*.png", "type": "strip", "frame": [256, 192] },
     { "match": "terrain/tileset/**", "type": "static" },
     { "match": "terrain/tileset/water_foam.png", "type": "strip", "frame": [192, 192] },
+    { "match": "resources/wood/tree_1.png", "type": "strip", "frame": [192, 256] },
+    { "match": "resources/wood/tree_2.png", "type": "strip", "frame": [192, 256] },
+    { "match": "resources/wood/stump_*.png", "type": "static" },
     { "match": "legacy/terrain/ground/**", "type": "static" },
     { "match": "legacy/terrain/bridge/**", "type": "static" },
 

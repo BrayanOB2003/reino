@@ -16,7 +16,7 @@ Pilares de diseño:
 - Simulación por **ticks fijos** (10 por segundo), determinista.
 - Todos los números de equilibrio en un **`balance.json`**, nunca fijos en el código.
 - Estado de la economía conectado a la UI con **Riverpod o Bloc** (pendiente).
-- **Pathfinding A\*** sobre la cuadrícula de 64x64: paquete de pub.dev o propio (pendiente, se decide en el hito 0).
+- **Pathfinding A\* propio** (`packages/simulation/lib/src/pathfinding/`): 8 direcciones sin cortar esquinas, heurística octil, memoria reutilizada entre búsquedas y suavizado por línea de visión. Se eligió frente a pub.dev porque los paquetes revisados (`astar_dart`, `a_star`, `gridfind`) tenían muy poco uso (≤ 4 likes) y `astar_dart` solo está marcado para Flutter, no para Dart puro.
 - UI de gestión con widgets de Flutter sobre el juego.
 - Animaciones a 10 fps (100 ms por fotograma), según el pack de assets.
 
@@ -34,9 +34,17 @@ Comandos (desde la raíz):
 - `flutter pub get`: instala las dependencias de todo el workspace.
 - `cd packages/simulation && dart test`: tests de la simulación.
 - `cd apps/game && flutter test` / `flutter analyze` / `flutter run -d chrome` (o `-d macos`, o el móvil conectado).
+- Prueba de rendimiento en el móvil: `cd apps/game && flutter run -t lib/main_benchmark.dart --release --dart-define=PAWNS=100`.
+- Rendimiento de la simulación sin gráficos: `cd packages/simulation && dart run tool/benchmark.dart 100 120`.
 - Al usar sprites de carpetas nuevas hay que añadir cada carpeta a `flutter: assets:` en `apps/game/pubspec.yaml` (Flutter no incluye subcarpetas solas).
 
-Estado actual del código: escena base con una isla de hierba provisional (sin Tiled), el castillo, árboles animados y 4 peones leñadores que la simulación mueve (van al árbol, talan, cargan y entregan; el árbol queda como tocón). La barra de recursos usa un `ValueNotifier` provisional hasta decidir Riverpod o Bloc. La simulación (`Realm`) solo tiene leñadores; el resto del MVP está por hacer.
+Estado actual del código (fases 0 y 1):
+- Mapa de prueba de Tiled `apps/game/assets/tiles/test_island.tmx`, generado con `python3 -I tools/maps/generate_test_map.py` y editable en Tiled (`assets/tiles/terrain` enlaza al tileset). Convenciones: capa `ground` (hierba transitable, vacío = agua), capa de objetos `entities` (`name` = castle/tree/gold/sheep/rock) y rectángulo `pasture` en la capa `zones`.
+- Simulación: mapa y celdas, A\*, leñadores, mineros y pastores (van a un lado del nodo, trabajan, cargan y entregan en la puerta del castillo), árboles que rebrotan, oro finito, ovejas que pastan y se reproducen, azar con semilla igual en todas las plataformas.
+- Juego: mapa de Tiled, castillo, rocas, nodos y peones animados con el catálogo de `animations.json`, barra de recursos con iconos. El reparto de oficios es fijo en `lib/main.dart` hasta la fase 2.
+- Prueba de rendimiento: `lib/main_benchmark.dart` (peones caminando con A\* a destinos al azar, con FPS y coste del A\* en pantalla) y `packages/simulation/tool/benchmark.dart` (lo mismo sin gráficos).
+- En web (solo depuración), `?focus=x,y&tiles=n` en la URL acerca la cámara a la celda (x, y).
+- Para probar la build web: `node tools/serve_web.mjs apps/game/build/web 4402` (sin caché; con el servidor de Python el navegador usaba versiones viejas de los assets).
 - `npm run viewer`: visor de sprites en http://localhost:4321.
 - `npm run assets:organize`: regenera `assets/` desde el pack en Descargas.
 
@@ -175,8 +183,8 @@ El plan completo está en **[docs/plan.md](docs/plan.md)**: 15 módulos de simul
 
 | Fase | Resultado jugable | Decisión clave |
 |---|---|---|
-| 0 *(en curso)* | 100 peones con A\* fluidos en el móvil | Pathfinding; ¿sigue Flame? |
-| 1 | Recoger y entregar madera, oro y carne | — |
+| 0 *(falta medir en el móvil)* | 100 peones con A\* fluidos en el móvil | ~~Pathfinding~~ (A\* propio); ¿sigue Flame? |
+| 1 *(hecha)* | Recoger y entregar madera, oro y carne | — |
 | 2 | Crecer la población repartiendo oficios y construyendo | Riverpod o Bloc |
 | 3 | Guerreros que salen de la cadena, con atascos visibles y guardado | Objetivos de equilibrio |
 | 4 | Defender oleadas con lo producido | Derrota blanda o game over |
@@ -193,7 +201,6 @@ El plan completo está en **[docs/plan.md](docs/plan.md)**: 15 módulos de simul
 ## Decisiones pendientes
 - Derrota blanda vs game over con último guardado (se asume blanda hasta confirmar).
 - Riverpod vs Bloc.
-- Paquete de pathfinding de pub.dev vs A\* propio.
 - Nombre del proyecto (también el identificador de la app, ahora provisional).
 - Objetivos de experiencia para el equilibrio (duración hasta duque, ritmos objetivo).
 - Borrar o conservar los archivos del experimento del garrote.

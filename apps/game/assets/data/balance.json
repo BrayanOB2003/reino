@@ -2,6 +2,22 @@
   "ticksPerSecond": 10,
   "pawnSpeed": 1.5,
   "carryCapacity": 3,
-  "chopSecondsPerUnit": 1.5,
-  "woodPerTree": 12
+  "gather": {
+    "wood": {
+      "secondsPerUnit": 1.5,
+      "amountPerNode": 12
+    },
+    "gold": {
+      "secondsPerUnit": 2.0,
+      "amountPerNode": 20
+    },
+    "meat": {
+      "secondsPerUnit": 1.0,
+      "amountPerNode": 4
+    }
+  },
+  "treeRegrowSeconds": 120,
+  "sheepBreedSeconds": 30,
+  "sheepMax": 12,
+  "sheepSpeed": 0.4
 }
